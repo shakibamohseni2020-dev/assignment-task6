@@ -2,7 +2,7 @@
 name: Volunteam Automated Deployment
 
 on:
-workflow_dispatch:
+  workflow_dispatch:
   release:
     types: [published]
 
