@@ -5,7 +5,8 @@
         "android": "expo start --android",
         "ios": "expo start --ios",
         "web": "expo start --web",
-        "eject": "expo eject"
+        "eject": "expo eject",
+        "test": "jest --watchAll=false"
     },
     "dependencies": {
         "@expo-google-fonts/nunito": "^0.2.2",
@@ -43,10 +44,14 @@
         "uuid": "^9.0.0"
     },
     "devDependencies": {
+        "@babel/core": "7.28.5",
+        "@types/jest": "26.0.24",
         "@types/react": "~18.0.24",
         "@types/react-dom": "~18.0.8",
         "@types/react-native": "~0.70.6",
         "@types/uuid": "^9.0.0",
+        "jest": "26.6.3",
+        "jest-expo": "47.0.1",
         "typescript": "^4.6.3"
     },
     "private": true

@@ -17,7 +17,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     assetBundlePatterns: ['**/*'],
     ios: {
-        supportsTablet: true,
+    supportsTablet: true,
+    bundleIdentifier: 'com.shakibamohseni.volunteam',
+    },
+    android: {
+        package: 'com.shakibamohseni.volunteam',
     },
     web: {
         favicon: './assets/favicon.png',
