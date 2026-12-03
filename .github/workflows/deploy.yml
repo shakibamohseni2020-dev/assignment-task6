@@ -40,6 +40,10 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-33 build-tools;33.0.0'
 
+      - name: Fix legacy Boost download URL
+        run: |
+          sed -i 's|https://boostorg.jfrog.io/artifactory/main/release/|https://archives.boost.io/release/|g' node_modules/expo-modules-core/android/build.gradle
+
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install
 
@@ -47,7 +51,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease --stacktrace
 
       - name: Upload Android build
         uses: actions/upload-artifact@v4
