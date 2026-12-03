@@ -34,7 +34,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-            - name: Setup Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-33 build-tools;33.0.0'
@@ -54,8 +54,6 @@ jobs:
           name: volunteam-android
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
-
-
 
   build-ios:
     needs: test-and-build
