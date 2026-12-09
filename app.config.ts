@@ -3,7 +3,8 @@ import { ExpoConfig, ConfigContext } from 'expo/config';
 export default ({ config }: ConfigContext): ExpoConfig => ({
     ...config,
     name: 'volunteam',
-    slug: 'volunteam',
+    slug: 'mobile-deploy',
+    owner: 'shakibams-team',
     version: '1.0.0',
     orientation: 'portrait',
     icon: './assets/icon.png',
@@ -17,8 +18,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     assetBundlePatterns: ['**/*'],
     ios: {
-    supportsTablet: true,
-    bundleIdentifier: 'com.shakibamohseni.volunteam',
+        supportsTablet: true,
+        bundleIdentifier: 'com.shakibamohseni.volunteam',
     },
     android: {
         package: 'com.shakibamohseni.volunteam',
@@ -27,6 +28,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         favicon: './assets/favicon.png',
     },
     plugins: [
+        './plugins/withIOSBoostFix',
         [
             'expo-image-picker',
             {
@@ -37,7 +39,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     extra: {
         eas: {
-            projectId: '954f3b8e-1155-4f8f-8601-a2b3126da39e',
+            projectId: '4fbdcba1-0d97-4539-ab20-e9deaa90ef9e',
         },
         IMGBB_API_KEY: process.env.IMGBB_API_KEY,
     },
