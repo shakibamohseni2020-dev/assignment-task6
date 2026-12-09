@@ -18,8 +18,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     assetBundlePatterns: ['**/*'],
     ios: {
-        supportsTablet: true,
-        bundleIdentifier: 'com.shakibamohseni.volunteam',
+    supportsTablet: true,
+    bundleIdentifier: 'com.shakibamohseni.volunteam',
+    infoPlist: {
+        ITSAppUsesNonExemptEncryption: false,
+         },
     },
     android: {
         package: 'com.shakibamohseni.volunteam',

@@ -1,10 +1,12 @@
-
 name: Volunteam Automated Deployment
 
 on:
   workflow_dispatch:
   release:
     types: [published]
+
+permissions:
+  contents: write
 
 jobs:
   test-and-build:
@@ -60,9 +62,16 @@ jobs:
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
+      - name: Attach Android APK to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" android/app/build/outputs/apk/release/*.apk --clobber
+
   build-ios:
     needs: test-and-build
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -71,35 +80,37 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '24'
           cache: 'yarn'
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Generate iOS project
-        run: npx expo prebuild --platform ios --no-install
+      - name: Setup EAS
+        run: npm install -g eas-cli@28.2.0
 
-      - name: Install CocoaPods
+      - name: Build iOS simulator application
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
-          cd ios
-          pod install
+          eas build --platform ios --profile release --non-interactive --json > eas-build.json
+          cat eas-build.json
 
-      - name: Build iOS application
+      - name: Download iOS binary
         run: |
-          cd ios
-          xcodebuild \
-            -workspace volunteam.xcworkspace \
-            -scheme volunteam \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            build
+          BUILD_URL=$(jq -er '.[0].artifacts.buildUrl // .[0].artifacts.applicationArchiveUrl' eas-build.json)
+          curl --fail --location "$BUILD_URL" --output volunteam-ios.tar.gz
 
       - name: Upload iOS build
         uses: actions/upload-artifact@v4
         with:
           name: volunteam-ios
-          path: ios/build/Build/Products/Release-iphoneos/*.app
+          path: volunteam-ios.tar.gz
           if-no-files-found: error
+
+      - name: Attach iOS binary to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" volunteam-ios.tar.gz --clobber
